@@ -16,3 +16,22 @@ const slangCases=[
  ['KHP to Unique New Company',[['KHP','Unique New Company',1]]],
 ];for(const [input,expected] of slangCases){a.deepEqual(C.organizeVoice(input).map(x=>[x.from,x.to,x.count]),expected,input)}
 a.equal(C.organizeVoice('SMI to KHP catatan tunggu lama')[0].remarks,'tunggu lama');console.log('Malaysia speaking slang: '+slangCases.length+' route cases and remark check passed');
+const tamilCases=[
+ ['முதல் டிரிப் கே எச் பி இருந்து தெலுக் கோங் க்கு',[['KHP','Teluk Gong',1,'']]],
+ ['KHP la irundhu Teluk Gong ku',[['KHP','Teluk Gong',1,'']]],
+ ['முதல் ட்ரிப் பாலகோங் இருந்து தெலுக் கோங் க்கு, அப்புறம் இரண்டாவது ட்ரிப் எஸ் எம் ஐ இருந்து கே எச் பி க்கு',[['Balakong','Teluk Gong',1,''],['SMI','KHP',1,'']]],
+ ['KHP to Telugu ரெண்டு டிரிப் கணக்கு போடு',[['KHP','Teluk Gong',2,'Double trip']]],
+ ['KHP to Telugu count rendu trip',[['KHP','Teluk Gong',2,'Double trip']]],
+ ['mudhal trip KHP lendhu Teluk Gong ku, rendavathu trip SMI to KHP',[['KHP','Teluk Gong',1,''],['SMI','KHP',1,'']]],
+ ['KHP-லிருந்து Teluk Gong-க்கு',[['KHP','Teluk Gong',1,'']]],
+ ['KHP to SMI குறிப்பு லேட்',[['KHP','SMI',1,'லேட்']]],
+ ['KHP to SMI ரெண்டு டிரிப்பா கணக்கு போடு',[['KHP','SMI',2,'Double trip']]],
+ ['KHP to SMI rendu trip count pannu',[['KHP','SMI',2,'Double trip']]],
+ ['KHP to SMI, அடுத்து டிரிப் SMI to KHP',[['KHP','SMI',1,''],['SMI','KHP',1,'']]],
+ ['KHP to புதிய நிறுவனம்',[['KHP','புதிய நிறுவனம்',1,'']]],
+ ['KHP-லிருந்து Teluk Gong-க்கு குறிப்பு லேட்',[['KHP','Teluk Gong',1,'லேட்']]],
+ ['KHP to SMI count மூணு trip',[['KHP','SMI',3,'Triple trip']]],
+ ['KHP to SMI count ௨ trip',[['KHP','SMI',2,'Double trip']]],
+ ['KHP to SMI remarks waiting 3 hours',[['KHP','SMI',1,'waiting 3 hours']]],
+];for(const [input,expected] of tamilCases)a.deepEqual(C.organizeVoice(input).map(x=>[x.from,x.to,x.count,x.remarks]),expected,input);
+a.notEqual(C.nameKey('கா'),C.nameKey('கி'));a.equal(C.organizeVoice('KHP to புதிய நிறுவனம்',[],C.learnAlias([],'புதிய நிறுவனம்','New Company'))[0].to,'New Company');console.log('Tamil/Tanglish: '+tamilCases.length+' scenarios and 2 dictionary checks passed');

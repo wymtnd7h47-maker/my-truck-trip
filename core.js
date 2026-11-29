@@ -18,15 +18,55 @@ function pdf(rows,month){const W=842,H=595;const widths=[68,55,45,180,180,60,194
 
 // Local, deterministic post-dictation correction. Never alters the stored trip history.
 const PLACES=Object.freeze(["Balakong", "Teluk Gong", "SMI", "KHP", "Port Klang", "Pelabuhan Klang", "Westports", "Northport", "Pulau Indah", "Klang", "Shah Alam", "Subang Jaya", "Puchong", "Petaling Jaya", "Kuala Lumpur", "Kajang", "Bangi", "Semenyih", "Seri Kembangan", "Serdang", "Cheras", "Ampang", "Rawang", "Sungai Buloh", "Kepong", "Batu Caves", "Selangor", "Sepang", "Salak Tinggi", "Dengkil", "Cyberjaya", "Putrajaya", "Nilai", "Seremban", "Senawang", "Rembau", "Port Dickson", "Tampin", "Melaka", "Ayer Keroh", "Alor Gajah", "Jasin", "Muar", "Tangkak", "Batu Pahat", "Kluang", "Senai", "Kulai", "Johor Bahru", "Pasir Gudang", "Tanjung Pelepas", "Gelang Patah", "Skudai", "Tebrau", "Pontian", "Mersing", "Segamat", "Kota Tinggi", "Bukit Kayu Hitam", "Changlun", "Jitra", "Alor Setar", "Kuala Kedah", "Pendang", "Gurun", "Sungai Petani", "Bedong", "Semeling", "Tikam Batu", "Kepala Batas", "Butterworth", "Perai", "Prai", "Seberang Jaya", "Bukit Mertajam", "Bukit Minyak", "Juru", "Batu Kawan", "Simpang Ampat", "Nibong Tebal", "Penang", "Pulau Pinang", "George Town", "Bayan Lepas", "Bayan Baru", "Balik Pulau", "Gelugor", "Air Itam", "Tanjung Tokong", "Kulim", "Kulim Hi-Tech Park", "Padang Serai", "Lunas", "Baling", "Sik", "Yan", "Kuala Ketil", "Parit Buntar", "Bagan Serai", "Taiping", "Kamunting", "Simpang", "Kuala Kangsar", "Ipoh", "Chemor", "Tanjung Rambutan", "Simpang Pulai", "Gopeng", "Batu Gajah", "Kampar", "Tapah", "Bidor", "Sungkai", "Tanjung Malim", "Slim River", "Teluk Intan", "Lumut", "Sitiawan", "Manjung", "Ayer Tawar", "Sabak Bernam", "Sekinchan", "Kuala Selangor", "Bestari Jaya", "Ijok", "Kapar", "Meru", "Setia Alam", "Bukit Raja", "Bukit Kemuning", "Kota Kemuning", "Banting", "Jenjarom", "Morib", "Telok Panglima Garang", "Pulau Carey", "Rantau Panjang", "Kuantan", "Gambang", "Gebeng", "Pekan", "Temerloh", "Mentakab", "Bentong", "Karak", "Raub", "Jerantut", "Maran", "Muadzam Shah", "Kuala Lipis", "Kuala Terengganu", "Kemaman", "Chukai", "Kerteh", "Paka", "Dungun", "Marang", "Kuala Berang", "Besut", "Jerteh", "Kota Bharu", "Pasir Mas", "Tanah Merah", "Machang", "Kuala Krai", "Gua Musang", "Tumpat", "Pasir Puteh", "Kangar", "Arau", "Padang Besar", "Kuala Perlis", "Inari", "Jabil"]);
-const nameKey=s=>text(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
-const KNOWN_ALIAS=Object.freeze([['Telugu','Teluk Gong']]);
+const nameKey=s=>text(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'');
+const KNOWN_ALIAS=Object.freeze([["Telugu", "Teluk Gong"], ["கே எச் பி", "KHP"], ["கே ஹெச் பி", "KHP"], ["எஸ் எம் ஐ", "SMI"], ["பாலகோங்", "Balakong"], ["பாலகாங்", "Balakong"], ["தெலுக் கோங்", "Teluk Gong"], ["தெலுக் காங்", "Teluk Gong"], ["தெலோக் கோங்", "Teluk Gong"], ["தெலுங்கு", "Teluk Gong"], ["கிளாங்", "Klang"], ["போர்ட் கிளாங்", "Port Klang"], ["ஷா ஆலம்", "Shah Alam"], ["சுங்கை பட்டாணி", "Sungai Petani"], ["சுங்கை பெட்டானி", "Sungai Petani"], ["கூலிம்", "Kulim"], ["குலிம்", "Kulim"], ["பினாங்கு", "Penang"], ["பட்டர்வொர்த்", "Butterworth"], ["கோலாலம்பூர்", "Kuala Lumpur"], ["கோலா லம்பூர்", "Kuala Lumpur"], ["காஜாங்", "Kajang"], ["பெராய்", "Perai"], ["பாயான் லெப்பாஸ்", "Bayan Lepas"], ["புக்கிட் மெர்தாஜாம்", "Bukit Mertajam"], ["பாசிர் குடாங்", "Pasir Gudang"], ["ஜோகூர் பாரு", "Johor Bahru"], ["புலாவ் இந்தா", "Pulau Indah"], ["மலாக்கா", "Melaka"], ["ஈப்போ", "Ipoh"], ["செரம்பான்", "Seremban"]]);
 const LIKELY_ALIAS=Object.freeze([['Tell look gong','Teluk Gong'],['Telok Gong','Teluk Gong'],['Teluk Kong','Teluk Gong'],['Bala Kong','Balakong'],['Sungai Patani','Sungai Petani'],['Sungei Petani','Sungai Petani'],['Kuala Lumper','Kuala Lumpur'],['Bayan Lapus','Bayan Lepas'],['Butter Worth','Butterworth'],['Bookit Mertajam','Bukit Mertajam'],['Port Clang','Port Klang'],['Shah Allam','Shah Alam'],['Pasir Goodang','Pasir Gudang']]);
 function validAliases(a){return Array.isArray(a)&&a.length<=5000&&a.every(p=>Array.isArray(p)&&p.length===2&&p.every(x=>typeof x==='string'&&x.trim()&&x.length<=250)&&nameKey(p[0])&&nameKey(p[1]))}
 function correctName(value,customers=[],aliases=[]){const raw=text(value).trim(),k=nameKey(raw);if(!k)return raw;const custom=customers.find(n=>nameKey(n)===k);if(custom)return custom;const learned=aliases.find(p=>nameKey(p[0])===k);if(learned)return learned[1];const exact=PLACES.find(n=>nameKey(n)===k);if(exact)return exact;return KNOWN_ALIAS.find(p=>nameKey(p[0])===k)?.[1]||raw}
 function nameSuggestions(value,customers=[],aliases=[]){let raw=text(value).trim(),k=nameKey(raw);if(!k)return [];const exact=correctName(raw,customers,aliases);if(exact!==raw)return [exact];if([...customers,...PLACES].some(n=>nameKey(n)===k))return [];const hints=LIKELY_ALIAS.filter(p=>nameKey(p[0])===k).map(p=>p[1]);return [...new Set([...hints,...suggest(raw,[...new Set([...customers,...PLACES])])])].filter(n=>n!==raw).slice(0,4)}
 // Translate supported Malaysian/Manglish trip commands, not the whole transcript.
+// Tamil/Tanglish commands. Preserve unknown names and custom notes for review.
+function normalizeTamil(s){
+ let t=text(s).normalize('NFC').trim();
+ const nums=[['ஒன்று','ஒரு','ஒண்ணு','onnu','ondru','oru','one'],['இரண்டு','ரெண்டு','இரு','rendu','irandu','irantu','two'],['மூன்று','மூணு','moonu','moondru','three'],['நான்கு','நாலு','naalu','naangu','four'],['ஐந்து','அஞ்சு','ainthu','anju','five'],['ஆறு','aaru','six'],['ஏழு','ezhu','seven'],['எட்டு','ettu','eight'],['ஒன்பது','onbadhu','nine'],['பத்து','pathu','ten']];
+ const trip='(?:trips?|டிரிப்ஸ்|டிரிப்|ட்ரிப்ஸ்|ட்ரிப்|ட்ரிப்பு|டிரிப்பு|டிரிப்பா|ட்ரிப்பா|பயணங்கள்|பயணம்)';
+ const number='(?:'+nums.flat().sort((a,b)=>b.length-a.length).join('|')+'|[0-9]+|[௦-௯]+)';
+ const nval=x=>{x=x.toLowerCase();let n=nums.findIndex(a=>a.includes(x));return n>=0?n+1:Number(x.replace(/[௦-௯]/g,c=>String(c.charCodeAt(0)-0xBE6)))};
+ const left='(^|[^\\p{L}\\p{M}\\p{N}])',right='(?=$|[^\\p{L}\\p{M}\\p{N}])';
+ const rule=(pat,fn)=>{t=t.replace(new RegExp(left+pat+right,'giu'),fn)};
+ // Count commands must run before ordinal commands.
+ const count='(?:count\\s+pannu|count(?:\\s+as)?|கணக்கு(?:\\s+போடு)?|கணக்கில்\\s+சேர்|கணக்கிடு|கணக்கா\\s+போடு|kanakku\\s+podu|kanakka\\s+podu|kanakku|kannaku|kira)';
+ const as='(?:ஆக|ஆ|ஆக்கி|ன்னு|a|aa|nu|as)';
+ rule('(?:'+number+'\\s*'+trip+'\\s+)?'+count+'\\s+('+number+')\\s*'+trip,(m,b,n)=>b+'count as '+nval(n)+' trips');
+ rule('(?:'+number+'\\s*'+trip+'\\s+)?('+number+')\\s*'+trip+'(?:\\s*'+as+')?\\s+'+count,(m,b,n)=>b+'count as '+nval(n)+' trips');
+ rule('(?:டபுள்|டபிள்|double)\\s*'+trip,(m,b)=>b+'double trip');
+ rule('(?:டிரிபிள்|ட்ரிபிள்|triple)\\s*'+trip,(m,b)=>b+'triple trip');
+ const ord=[['முதல்','முதலாவது','மொதல்','mudhal','muthal','modhal','mudhalavadhu'],['இரண்டாவது','ரெண்டாவது','rendaavadhu','rendavathu','irandavadhu','irandavathu'],['மூன்றாவது','மூணாவது','moonavathu','moondravathu'],['நான்காவது','நாலாவது','naalavathu'],['ஐந்தாவது','அஞ்சாவது','anjavathu'],['ஆறாவது','aaravathu'],['ஏழாவது','ezhavathu'],['எட்டாவது','ettavathu'],['ஒன்பதாவது','onbadhavathu'],['பத்தாவது','pathavathu']];
+ const en=['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
+ ord.forEach((a,i)=>{let o='(?:'+a.join('|')+')';rule(o+'\\s*'+trip,(m,b)=>b+en[i]+' trip');rule(trip+'\\s*'+o,(m,b)=>b+en[i]+' trip')});
+ // Only translate explicit Tamil trip labels, not numeric English count phrases.
+ rule('(?:டிரிப்|ட்ரிப்|பயணம்)\\s*('+number+')',(m,b,n)=>b+'trip '+nval(n));
+ t=t.replace(new RegExp(left+'(?:அப்புறம்|அடுத்து|அதுக்கப்புறம்|பிறகு|apram|appuram|apparam|aduthu|athukkapram)\\s+(?=(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\\s+trip|trip\\s+\\d+)','giu'),(m,b)=>b);
+ rule('(?:அடுத்து|அப்புறம்|apram|appuram|aduthu)\\s*'+trip,(m,b)=>b+'; trip '+(99));
+ rule('(?:குறிப்பு|குறிப்புகள்|ரிமார்க்ஸ்|kurippu|kuripu|remarksu)',(m,b)=>b+'remarks');
+ // Scope route grammar to route text; preserve notes/counts after their marker.
+ t=t.split(/(\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+trip\b|\btrip\s+\d+\b)/i).map((part,i)=>{
+ if(i%2)return part;
+ const marker=part.search(/\b(?:remarks?|count(?:s|ed)?\s+as|double\s+trip|triple\s+trip|catatan|nota)\b/i);
+ let route=marker<0?part:part.slice(0,marker),tail=marker<0?'':part.slice(marker);
+ // E.g. KHP-லிருந்து Teluk Gong-க்கு; KHP la irundhu Teluk Gong ku.
+ const source=/(?:[-–]?\s*(?:லிருந்து|லேர்ந்து|இலிருந்து|இருந்து|லிருந்து|ல இருந்து|இருந்து)|\s+(?:la\s+)?(?:irundhu|irunthu|irundhu|lirundhu|lerndhu|lerunthu|lendhu|lendu|lirunthu))\s+/iu;
+ const destination=/(?:[-–]?\s*(?:க்கு|உக்கு|இற்கு|வுக்கு|கிட்ட)|\s+(?:kku|ku|ukku|kitta))(?=\s*[,;.!]*\s*$)/iu;
+ if(!/\s+to\s+/i.test(route)&&source.test(route)){route=route.replace(source,' to ');route=route.replace(destination,'');}
+ else if(!/\s+to\s+/i.test(route)) route=route.replace(/\s+(?:போ|போய்|வரை|நோக்கி|po|poi|varai)\s+/iu,' to ');
+ if(/\s+to\s+/i.test(route))route=route.replace(destination,'');
+ return route+(tail?' '+tail:'');
+ }).join('');
+ return t;
+}
+
 function normalizeSpeech(s){
- let t=text(s).trim();
+ let t=normalizeTamil(s);
  const nums={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,lapan:8,sembilan:9,sepuluh:10};
  const ord={pertama:'first',kedua:'second',ketiga:'third',keempat:'fourth',kelima:'fifth',keenam:'sixth',ketujuh:'seventh',kelapan:'eighth',kesembilan:'ninth',kesepuluh:'tenth'};
  // Convert explicit count commands before trip labels; leave arbitrary remarks intact.
@@ -49,4 +89,4 @@ function normalizeSpeech(s){
 function organizeVoice(s,customers=[],aliases=[]){return parse(normalizeSpeech(s)).map(r=>{let result={...r,voiceOriginal:{from:r.from,to:r.to},learn:{}};for(const k of ['from','to'])result[k]=correctName(r[k],customers,aliases);return result})}
 function learnAlias(aliases,raw,correct){raw=text(raw).trim();correct=text(correct).trim();if(!raw||!correct||raw.length>250||correct.length>250||!nameKey(raw)||!nameKey(correct)||nameKey(raw)===nameKey(correct))return aliases;return [...aliases.filter(p=>nameKey(p[0])!==nameKey(raw)),[raw,correct]].slice(-5000)}
 
-g.TruckCore={normalizeSpeech,PLACES,nameKey,validAliases,correctName,nameSuggestions,organizeVoice,learnAlias,localDate,validDate,day,parse,ordered,columns,values,total,suggest,xlsx,pdf};})(globalThis);
+g.TruckCore={normalizeTamil,normalizeSpeech,PLACES,nameKey,validAliases,correctName,nameSuggestions,organizeVoice,learnAlias,localDate,validDate,day,parse,ordered,columns,values,total,suggest,xlsx,pdf};})(globalThis);

@@ -1,4 +1,16 @@
-MY TRUCK TRIP 1.0.3 SMART VOICE
-Back up existing records on iPhone before updating. Upload the five included files to the existing repository root and commit directly to main. Do not delete your Home Screen app or clear website data. Once GitHub Pages deployment succeeds, open the installed app online and close/reopen it to activate the new offline cache. Check footer Smart Voice 1.0.3. Test KHP to Telugu: Organize spoken trips must show KHP to Teluk Gong. For new voice errors, edit the name in review, tap Remember this correction, and Confirm & save. Existing records and reports are unchanged. All names and aliases are processed locally. iPhone dictation itself is unchanged and must be tested in Airplane Mode.
+MY TRUCK TRIP — Smart Voice 1.0.4 (Tamil / Tanglish)
+Cumulative update for approved V1.0; includes V1.0.3 Malaysia voice features.
+1. Export a backup from the existing iPhone app.
+2. Upload all six files in this ZIP to the existing my-truck-trip GitHub repository root, replacing matching filenames; commit to main.
+3. After successful GitHub Pages deployment, open the installed app online, close and reopen it. Check footer Smart Voice 1.0.4. Do not uninstall or clear site storage.
+4. Test the examples below, confirm the review records, and test in Airplane Mode. Delete test entries afterwards.
 
-Malaysian/Manglish text commands supported: trip pertama, trip kedua, trip satu, dari, ke, pi, pergi ke, lepas tu, kira dua trip, and catatan. Dictation must first produce recognizable text; no accent training or new speech engine. Unknown names require review. Test in Airplane Mode.
+Examples:
+KHP lendhu Teluk Gong ku
+KHP to SMI rendu trip count pannu
+முதல் டிரிப் கே எச் பி இருந்து தெலுக் கோங் க்கு
+KHP to SMI குறிப்பு லேட்
+
+Tamil text and supported romanized Tamil commands are parsed locally. The app does not supply its own speech engine. Apple does not currently list Tamil dictation in Malaysia; voice availability depends on the keyboard and device. Use manual entry if needed. Unknown names/remarks are kept for review; confirmed aliases can be remembered locally.
+PDF generator uses Latin text only and warns about non-Latin content. For Tamil text use Excel or Print (iPhone print-to-PDF may be available). Report columns and local storage key remain unchanged. Back up regularly.
+Tests: node test.cjs (existing English/Malaysia tests + 16 Tamil/Tanglish scenarios and 2 dictionary checks); JS syntax checks passed. Physical iPhone audio, browser update and sharing not tested here.
