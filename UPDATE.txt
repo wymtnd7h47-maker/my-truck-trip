@@ -1,16 +1,9 @@
-MY TRUCK TRIP — Smart Voice 1.0.4 (Tamil / Tanglish)
-Cumulative update for approved V1.0; includes V1.0.3 Malaysia voice features.
-1. Export a backup from the existing iPhone app.
-2. Upload all six files in this ZIP to the existing my-truck-trip GitHub repository root, replacing matching filenames; commit to main.
-3. After successful GitHub Pages deployment, open the installed app online, close and reopen it. Check footer Smart Voice 1.0.4. Do not uninstall or clear site storage.
-4. Test the examples below, confirm the review records, and test in Airplane Mode. Delete test entries afterwards.
+MY TRUCK TRIP 1.1.0 — monthly report and quick editing
 
-Examples:
-KHP lendhu Teluk Gong ku
-KHP to SMI rendu trip count pannu
-முதல் டிரிப் கே எச் பி இருந்து தெலுக் கோங் க்கு
-KHP to SMI குறிப்பு லேட்
+Before updating, save a JSON backup in Files. Keep the existing iPhone Home Screen app installed. Upload the eight files in this update ZIP to the ROOT of your existing my-truck-trip repository, replacing matching names. Do not upload any trip records or backups. Commit to main and verify GitHub Pages deployment. Online, open the installed app, close and reopen it to load the new cached version. Check the footer: Version 1.1.0 · Smart Voice 1.0.4.
 
-Tamil text and supported romanized Tamil commands are parsed locally. The app does not supply its own speech engine. Apple does not currently list Tamil dictation in Malaysia; voice availability depends on the keyboard and device. Use manual entry if needed. Unknown names/remarks are kept for review; confirmed aliases can be remembered locally.
-PDF generator uses Latin text only and warns about non-Latin content. For Tamil text use Excel or Print (iPhone print-to-PDF may be available). Report columns and local storage key remain unchanged. Back up regularly.
-Tests: node test.cjs (existing English/Malaysia tests + 16 Tamil/Tanglish scenarios and 2 dictionary checks); JS syntax checks passed. Physical iPhone audio, browser update and sharing not tested here.
+All 17 requested changes are implemented in the source: No/Trip headings, extra From spacing, dedicated full-viewport report, zoom, landscape layout, removed search, full-width month selector, fit screen, sticky headers, in-view row editing, plus/minus counts, automatic count remarks (custom notes preserved), totals, delete confirmation, undo latest quick edit/delete within current app session, scroll retention.
+
+The data storage key and backup schema are unchanged. Existing multilingual text processing is unchanged. PDF/Excel/print use the new seven column headings. The report viewer uses a viewport-filling dialog, not the browser Fullscreen API; rotate the device if desired. Fit screen wraps long text and zoom may require scrolling. Undo is one step within the current session and is disabled after other record changes. No external dependencies or new subscriptions. Advanced AI Voice remains paused.
+
+Tests: node test.cjs && node test-edit.cjs. Browser navigation blocked by environment policy; test the actual iPhone, including offline mode, before relying on the update.
