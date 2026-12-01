@@ -1,8 +1,8 @@
 'use strict';
 (function(g){
 const C=g.TruckCore;
-const labels={sunday:'Sunday / Off day',off:'Off day',medical:'Medical leave (MC)',annual:'Annual leave',holiday:'Public holiday',done:'Completed',pending:'Pending confirmation',historic:'Not reviewed (before reminders)',future:'Upcoming'};
-const absence=['off','medical','annual','holiday'];
+const labels={sunday:'Sunday / Off day',off:'Off day',medical:'Medical leave (MC)',annual:'Annual leave',holiday:'Public holiday',noTrip:'No trip',repair:'Truck repair',done:'Completed',pending:'Pending confirmation',historic:'Not reviewed (before reminders)',future:'Working day (upcoming)'};
+const absence=['off','medical','annual','holiday','noTrip','repair'];
 function malaysia(now=new Date()){let p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));return {date:`${p.year}-${p.month}-${p.day}`,hour:Number(p.hour)}}
 function step(date,n){let d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 function monthDates(m){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m))return [];let d=m+'-01',out=[];while(d.startsWith(m+'-')){out.push(d);d=step(d,1)}return out}
@@ -14,7 +14,8 @@ function setDays(w,records,dates,s,today){if(![...absence,'done','pending','rese
 function changed(w,before,after){const b=new Map(before.map(r=>[r.id,r])),a=new Map(after.map(r=>[r.id,r])),affected=new Set();for(const id of new Set([...b.keys(),...a.keys()])){let old=b.get(id),next=a.get(id);if(JSON.stringify(old)!==JSON.stringify(next)){if(old)affected.add(old.date);if(next)affected.add(next.date)}}if(!affected.size)return w;let days={...w.days};for(const d of affected){if(after.some(r=>r.date===d))days[d]='pending';else if(sunday(d))delete days[d];else days[d]='pending'}return {...w,days}}
 function report(w,records,m,today){let actual=C.ordered(records,m),out=[];for(const d of monthDates(m)){if(d>today)break;let rr=actual.filter(r=>r.date===d);if(rr.length)out.push(...rr);else{let s=status(w,records,d,today);out.push({calendarRow:true,id:'calendar-'+d,date:d,day:C.day(d),number:'—',from:'—',to:'—',count:0,remarks:s==='done'?'Confirmed - no trips':labels[s]})}}return out}
 function outstanding(w,records,today){let dates=[];for(let d=w.start;d<=today;d=step(d,1)){if(status(w,records,d,today)==='pending')dates.push(d)}for(const [d,s] of Object.entries(w.days))if(d<w.start&&d<=today&&s==='pending'&&status(w,records,d,today)==='pending')dates.push(d);return [...new Set(dates)].sort()}
-function stats(w,records,m,today){let out={working:0,sunday:0,off:0,medical:0,annual:0,holiday:0,pending:0,historic:0,reviewed:0,elapsed:0};for(const d of monthDates(m).filter(d=>d<=today)){let s=status(w,records,d,today);out.elapsed++;if(records.some(r=>r.date===d)||s==='done')out.working++;if(['sunday',...absence,'pending','historic'].includes(s))out[s]++;if(!['historic','pending'].includes(s))out.reviewed++}return out}
+function overdue(w,records,today,hour){return outstanding(w,records,today).filter(d=>d<today||hour>=22)}
+function stats(w,records,m,today){let out={working:0,sunday:0,off:0,medical:0,annual:0,holiday:0,noTrip:0,repair:0,pending:0,historic:0,reviewed:0,elapsed:0};for(const d of monthDates(m).filter(d=>d<=today)){let s=status(w,records,d,today);out.elapsed++;if(records.some(r=>r.date===d)||['done','pending','noTrip'].includes(s))out.working++;if(['sunday',...absence,'pending','historic'].includes(s))out[s]++;if(!['historic','pending'].includes(s))out.reviewed++}return out}
 function streak(w,records,today){let n=0;for(let d=today;d>=w.start;d=step(d,-1)){let s=status(w,records,d,today);if(s==='pending'&&d===today)continue;if(s==='pending'||s==='historic')break;if(s==='done')n++}return n}
 function backupDue(w,today){return !w.lastBackup||step(w.lastBackup,7)<=today}
-g.TruckWork={labels,absence,malaysia,step,monthDates,create,valid,status,setDays,changed,report,outstanding,stats,streak,backupDue};})(globalThis);
+g.TruckWork={labels,absence,malaysia,step,monthDates,create,valid,status,setDays,changed,report,outstanding,overdue,stats,streak,backupDue};})(globalThis);
